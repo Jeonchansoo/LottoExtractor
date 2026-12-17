@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f1e8" />
+    <title>Lotto 645 번호 추출기</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23171916'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23ed5a36'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Lotto 645 홈">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span>LOTTO 645</span>
+        </a>
+        <button class="icon-button" id="historyButton" type="button" aria-label="생성 기록 열기">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5M12 7v5l3 2" />
+          </svg>
+        </button>
+      </header>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow">LUCKY NUMBER GENERATOR</p>
+          <h1>오늘의 행운 번호</h1>
+        </div>
+        <div class="draw-date">
+          <span id="drawLabel">다음 추첨</span>
+          <strong id="drawDate">-</strong>
+        </div>
+      </section>
+
+      <section class="generator-card" aria-labelledby="generatorTitle">
+        <div class="card-heading">
+          <div>
+            <p class="step">01 / 추출</p>
+            <h2 id="generatorTitle">번호 조합 만들기</h2>
+          </div>
+          <div class="game-count" aria-label="생성할 게임 수">
+            <button type="button" data-count="1">1줄</button>
+            <button type="button" data-count="3">3줄</button>
+            <button type="button" data-count="5" class="active">5줄</button>
+          </div>
+        </div>
+
+        <div class="number-grid" id="numberGrid" aria-live="polite"></div>
+
+        <button class="generate-button" id="generateButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" />
+          </svg>
+          번호 다시 추출
+        </button>
+      </section>
+
+      <section class="history-section" id="historySection" aria-labelledby="historyTitle">
+        <div class="section-heading">
+          <h2 id="historyTitle">최근 추출 기록</h2>
+          <button id="clearHistory" type="button">전체 삭제</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </section>
+
+      <footer>
+        <p>번호는 무작위로 생성되며 당첨을 보장하지 않습니다.</p>
+      </footer>
+    </main>
+
+    <aside class="history-panel" id="historyPanel" aria-hidden="true">
+      <div class="panel-backdrop" id="panelBackdrop"></div>
+      <div class="panel-content" role="dialog" aria-modal="true" aria-label="생성 기록">
+        <div class="panel-heading">
+          <h2>생성 기록</h2>
+          <button class="icon-button" id="closeHistory" type="button" aria-label="닫기">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        <div class="panel-list" id="panelList"></div>
+      </div>
+    </aside>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

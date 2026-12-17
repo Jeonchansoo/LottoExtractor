@@ -1,11 +1,11 @@
-<div align="center">
+# Lotto 645 번호 추출기
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+로또 645 번호를 1줄, 3줄, 5줄로 무작위 추출하고 최근 기록을 브라우저에 저장하는 정적 웹앱입니다.
 
-  <h1>Built with AI Studio</h2>
+## 실행
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```bash
+python3 -m http.server 4173
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+브라우저에서 `http://localhost:4173`으로 접속합니다.
